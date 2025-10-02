@@ -172,7 +172,12 @@ public class MainActivity extends Activity
 
         if (app.accList.size() == 0) {
             accCfg = new AccountConfig();
-            accCfg.setIdUri("sip:localhost");
+            accCfg.setIdUri("sip:1234@localhost");
+            accCfg.getRegConfig().setRegistrarUri("sip:localhost");
+            AuthCredInfoVector creds = accCfg.getSipConfig().
+                getAuthCreds();
+            creds.add(new AuthCredInfo("Digest", "*", "1234", 0,
+                "123456"));
             accCfg.getNatConfig().setIceEnabled(true);
             accCfg.getVideoConfig().setAutoTransmitOutgoing(true);
             accCfg.getVideoConfig().setAutoShowIncoming(true);

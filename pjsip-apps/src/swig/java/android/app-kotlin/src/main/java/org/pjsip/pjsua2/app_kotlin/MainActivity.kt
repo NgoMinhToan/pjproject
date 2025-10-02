@@ -21,6 +21,11 @@ import java.lang.ref.WeakReference
 
 // Account ID
 const val ACC_ID_URI    = "sip:localhost"
+const val ACC_DOMAIN = "localhost"
+const val ACC_USER   = "1234"
+const val ACC_PASSWD = "123456"
+const val ACC_REGISTRAR = "localhost"
+
 
 // Peer to call
 const val CALL_DST_URI  = "sip:192.168.1.9:6000"
@@ -275,6 +280,8 @@ class MainActivity : AppCompatActivity(), android.os.Handler.Callback {
 
                 val accCfg = AccountConfig()
                 accCfg.idUri = ACC_ID_URI
+                accCfg.regConfig.registrarUri = ACC_REGISTRAR
+                accCfg.sipConfig.authCreds.add(AuthCredInfo("digest", "*", ACC_USER, 0, ACC_PASSWD))
                 accCfg.videoConfig.autoShowIncoming = true
                 accCfg.videoConfig.autoTransmitOutgoing = true
                 accCfg.videoConfig.defaultCaptureDevice = VIDEO_CAPTURE_DEVICE_ID

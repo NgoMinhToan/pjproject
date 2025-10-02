@@ -15,7 +15,8 @@
 	<TableRow>
         <TextView android:text="ID">
         </TextView>  
-
+
+
 	    <EditText
 	        android:id="@+id/editTextId"
 	        android:layout_width="match_parent"
@@ -57,6 +58,7 @@
 	        android:layout_width="match_parent"
 	        android:layout_height="wrap_content"
 	        android:layout_weight="1"
+			android:text="1234"
 	        android:inputType="text" >
 
 	    </EditText>
@@ -70,6 +72,7 @@
 	        android:layout_width="match_parent"
 	        android:layout_height="wrap_content"
 	        android:layout_weight="1"
+			android:text="123456"
 	        android:inputType="textPassword" >
 
 	    </EditText>
